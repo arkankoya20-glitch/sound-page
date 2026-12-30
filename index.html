@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Something ✨</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0f1115;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .container {
+      max-width: 500px;
+      width: 100%;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    .btn {
+      padding: 16px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #3b82f6;
+      color: white;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+    video {
+      width: 100%;
+      max-height: 60vh;
+      border-radius: 14px;
+      background: #000;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>A Little Something ✨</h2>
+    
+    <button id="playBtn" class="btn">A Little Something for December 🔊</button>
+    
+    <!-- دڵنیابە لەوەی ناوی ڤیدیۆکەت بە تەواوی وەک خۆی لێرە دابنێیت -->
+    <video id="player" src="v14044g50000d4ok0e7og65qbpkbsct02.mov" playsinline controls></video>
+  </div>
+
+  <script>
+    const player = document.getElementById("player");
+    const btn = document.getElementById("playBtn");
+
+    btn.addEventListener("click", () => {
+      // دەستپێکردنەوە و لێدان بە دەنگەوە
+      player.muted = false;
+      player.currentTime = 0;
+      player.play()
+        .then(() => {
+          btn.textContent = "Playing... 🎵";
+        })
+        .catch((err) => {
+          console.log("Play failed:", err);
+          alert("تکایە دەست بدە لە ڤیدیۆکە بۆ لێدان!");
+        });
+    });
+  </script>
+</body>
+</html>
